@@ -38,8 +38,10 @@ function CopyButton({ text, label }: { text: string; label: string }) {
   return (
     <motion.button
       onClick={handleCopy}
+      aria-label={copied ? "Copied" : `Copy ${text}`}
+      title={copied ? "Copied" : "Copy"}
       whileTap={{ scale: 0.9 }}
-      className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg"
+      className="faculty-copy flex items-center gap-1 px-2.5 py-1.5 rounded-lg"
       style={{
         background: copied ? "#D1FAE5" : "#EFF6FF",
         border: `1px solid ${copied ? "#6EE7B7" : "#BFDBFE"}`,
@@ -353,7 +355,7 @@ export default function FacultyDetailsScreen() {
         </motion.div>
 
         {/* Public comments */}
-        <motion.section
+        {feedbackState === "ready" && feedback.length > 0 && <motion.section
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
@@ -372,8 +374,6 @@ export default function FacultyDetailsScreen() {
             </div>
           </div>
 
-          {feedbackState === "loading" && <p className="mt-3" style={{ color: "#94A3B8", fontSize: 13 }}>Loading comments...</p>}
-          {feedbackState === "error" && <p className="mt-3" style={{ color: "#DC2626", fontSize: 13 }}>Comments are temporarily unavailable.</p>}
           {feedbackState === "ready" && feedback.length > 0 && (
             <div className="mt-3 flex flex-col gap-3">
               {feedback.map(item => (
@@ -386,7 +386,7 @@ export default function FacultyDetailsScreen() {
               ))}
             </div>
           )}
-        </motion.section>
+        </motion.section>}
 
         {/* Action Buttons */}
         <motion.div
