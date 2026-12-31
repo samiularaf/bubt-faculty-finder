@@ -2,10 +2,12 @@ import { useNavigate, useLocation, useParams } from "react-router";
 import { motion } from "motion/react";
 import {
   ArrowLeft, Phone, Mail, MapPin, Copy,
-  CheckCircle2, User, GraduationCap, Hash, Building2, PhoneCall, MessageSquare, Send, LoaderCircle
+  CheckCircle2, User, UserPlus, GraduationCap, Hash, Building2, PhoneCall, MessageSquare, Send, LoaderCircle
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getFacultyByCode, type Faculty } from "../data/faculty";
+import { saveFacultyContact } from "../utils/facultyContact";
+import "../../styles/faculty-profile.css";
 import bubtLogo from "../../imports/bubt-logo-png_seeklogo-498306.png";
 
 function getAvatarColor(code: string) {
@@ -73,7 +75,7 @@ function InfoRow({
     <motion.div
       initial={{ opacity: 0, x: -10 }}
       animate={{ opacity: 1, x: 0 }}
-      className="flex items-start gap-3 p-4 rounded-2xl"
+      className="faculty-info-row flex items-start gap-3 p-4 rounded-2xl"
       style={{
         background: highlight ? "linear-gradient(135deg, #EFF6FF 0%, #F0FDF4 100%)" : "#F8FAFC",
         border: `1px solid ${highlight ? "#BFDBFE" : "#E5E7EB"}`,
@@ -200,10 +202,10 @@ export default function FacultyDetailsScreen() {
     ["#F0F9FF", "#0369A1"];
 
   return (
-    <div className="min-h-screen w-full" style={{ background: "#F8FAFC" }}>
+    <div className="faculty-profile min-h-screen w-full" style={{ background: "#F8FAFC" }}>
       {/* Hero Header */}
       <div
-        className="relative"
+        className="faculty-hero relative"
         style={{
           background: `linear-gradient(160deg, ${fromColor} 0%, ${toColor} 100%)`,
           paddingBottom: 80,
@@ -214,7 +216,7 @@ export default function FacultyDetailsScreen() {
         <div className="absolute rounded-full" style={{ width: 180, height: 180, background: "rgba(255,255,255,0.05)", bottom: -30, left: -30 }} />
 
         {/* Top Nav */}
-        <div className="relative z-10 max-w-3xl mx-auto px-6 pt-8 pb-5 flex items-center justify-between">
+        <div className="faculty-nav relative z-10 max-w-3xl mx-auto px-6 pt-8 pb-5 flex items-center justify-between">
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.9 }}
@@ -232,12 +234,12 @@ export default function FacultyDetailsScreen() {
         </div>
 
         {/* Avatar + Name */}
-        <div className="relative z-10 flex flex-col items-center px-6 max-w-3xl mx-auto">
+        <div className="faculty-identity relative z-10 flex flex-col items-center px-6 max-w-3xl mx-auto">
           <motion.div
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.5, ease: [0.34, 1.56, 0.64, 1] }}
-            className="relative"
+            className="faculty-avatar relative"
           >
             <div
               className="w-24 h-24 rounded-2xl flex items-center justify-center"
@@ -262,7 +264,7 @@ export default function FacultyDetailsScreen() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="mt-5 text-center"
+            className="faculty-name mt-5 text-center"
           >
             <h1 style={{ color: "#FFFFFF", fontSize: 24, fontWeight: 800, lineHeight: 1.2 }}>{faculty.name}</h1>
             <div className="flex items-center justify-center gap-2 mt-3 flex-wrap">
@@ -286,13 +288,13 @@ export default function FacultyDetailsScreen() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 max-w-3xl mx-auto px-6 pb-16" style={{ marginTop: -48 }}>
+      <div className="faculty-content relative z-10 max-w-3xl mx-auto px-6 pb-16" style={{ marginTop: -48 }}>
         {/* Designation card */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-2xl p-4 mb-4 flex items-center gap-4"
+          className="faculty-designation rounded-2xl p-4 mb-4 flex items-center gap-4"
           style={{
             background: "#FFFFFF",
             boxShadow: "0 8px 32px rgba(30,58,138,0.12), 0 2px 8px rgba(0,0,0,0.06)",
@@ -327,7 +329,7 @@ export default function FacultyDetailsScreen() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.5 }}
-          className="rounded-2xl overflow-hidden mb-4"
+          className="faculty-contact rounded-2xl overflow-hidden mb-4"
           style={{
             background: "#FFFFFF",
             boxShadow: "0 4px 20px rgba(0,0,0,0.06)",
@@ -355,7 +357,7 @@ export default function FacultyDetailsScreen() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="rounded-2xl p-4 mb-3"
+          className="faculty-comments rounded-2xl p-4 mb-3"
           style={{ background: "#FFFFFF", border: "1px solid #E2E8F0", boxShadow: "0 4px 18px rgba(30,58,138,0.07)" }}
         >
           <div className="flex items-center gap-3">
@@ -391,7 +393,7 @@ export default function FacultyDetailsScreen() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="flex gap-3 mb-5"
+          className="faculty-actions flex flex-wrap gap-3 mb-5"
         >
           <motion.a
             href={`tel:${faculty.phone}`}
@@ -422,6 +424,18 @@ export default function FacultyDetailsScreen() {
             <Mail size={18} style={{ color: "#1E3A8A" }} />
             <span style={{ color: "#1E3A8A", fontSize: 15, fontWeight: 700 }}>Send Email</span>
           </motion.a>
+          <motion.button
+            type="button"
+            onClick={() => saveFacultyContact(faculty)}
+            whileTap={{ scale: 0.98 }}
+            className="w-full flex flex-col items-center justify-center gap-1 py-3 rounded-2xl"
+            style={{ background: "#FFFFFF", border: "2px solid #E5E7EB", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}
+          >
+            <span className="flex items-center gap-2" style={{ color: "#1E3A8A", fontSize: 15, fontWeight: 700 }}>
+              <UserPlus size={18} /> Save to Phone Contacts
+            </span>
+            <span style={{ color: "#64748B", fontSize: 11 }}>Download contact details to save to your phonebook</span>
+          </motion.button>
         </motion.div>
 
         {/* Community feedback form */}
