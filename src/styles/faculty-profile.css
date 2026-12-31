@@ -76,8 +76,8 @@ html, body, #root {
     line-height: 1.25;
   }
   .faculty-designation > div:last-child { padding: 4px 6px; }
-  .faculty-contact > div:first-child { padding: 14px 14px 4px; }
-  .faculty-contact > div:nth-child(2) { padding: 2px 14px 10px; gap: 3px; }
+  .faculty-contact > div:first-child { padding: 14px 14px 6px; }
+  .faculty-contact > div:nth-child(2) { padding: 2px 14px 10px; gap: 8px; }
   .faculty-info-row {
     align-items: center;
     padding: 5px 0;
